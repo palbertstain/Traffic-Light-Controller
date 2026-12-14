@@ -1,0 +1,4 @@
+
+18. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\tlc_core.\lamp_raw' from process `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:113$26'.
+No latch inferred for signal `\tlc_core.\state_nxt' from process `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:56$9'.

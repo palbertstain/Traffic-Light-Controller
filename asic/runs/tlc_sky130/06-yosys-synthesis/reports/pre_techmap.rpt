@@ -1,0 +1,43 @@
+126. Printing statistics.
+
+=== tlc_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      490 wires
+      582 wire bits
+       23 public wires
+       86 public wire bits
+       12 ports
+       14 port bits
+      577 cells
+      202   $_ANDNOT_
+        8   $_AND_
+       16   $_DFFE_PN0N_
+        8   $_DFFE_PN0P_
+       46   $_DFF_PN0_
+        2   $_DFF_PN1_
+        7   $_MUX_
+       62   $_NAND_
+       31   $_NOR_
+       14   $_NOT_
+       26   $_ORNOT_
+       85   $_OR_
+       29   $_XNOR_
+       41   $_XOR_
+
+   Area for cell type $_ANDNOT_ is unknown!
+   Area for cell type $_AND_ is unknown!
+   Area for cell type $_DFFE_PN0N_ is unknown!
+   Area for cell type $_DFFE_PN0P_ is unknown!
+   Area for cell type $_DFF_PN0_ is unknown!
+   Area for cell type $_DFF_PN1_ is unknown!
+   Area for cell type $_MUX_ is unknown!
+   Area for cell type $_NAND_ is unknown!
+   Area for cell type $_NOR_ is unknown!
+   Area for cell type $_NOT_ is unknown!
+   Area for cell type $_ORNOT_ is unknown!
+   Area for cell type $_OR_ is unknown!
+   Area for cell type $_XNOR_ is unknown!
+   Area for cell type $_XOR_ is unknown!
+

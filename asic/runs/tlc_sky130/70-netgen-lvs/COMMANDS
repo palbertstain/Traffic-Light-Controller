@@ -1,0 +1,1 @@
+netgen -batch source /root/tlc-de10lite/asic/runs/tlc_sky130/70-netgen-lvs/lvs_script.lvs

@@ -1,0 +1,14 @@
+{
+    "json_h": "/root/tlc-de10lite/asic/runs/tlc_sky130/05-yosys-jsonheader/tlc_core.h.json",
+    "nl": "/root/tlc-de10lite/asic/runs/tlc_sky130/06-yosys-synthesis/tlc_core.nl.v",
+    "metrics": {
+        "design__lint_error__count": 0,
+        "design__lint_timing_construct__count": 0,
+        "design__lint_warning__count": 0,
+        "design__inferred_latch__count": 0,
+        "design__instance__count": 325,
+        "design__instance__area": 4043.8784,
+        "design__instance_unmapped__count": 0,
+        "synthesis__check_error__count": 0
+    }
+}

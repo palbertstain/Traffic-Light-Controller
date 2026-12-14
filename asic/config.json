@@ -1,0 +1,13 @@
+{
+  "DESIGN_NAME": "tlc_core",
+  "VERILOG_FILES": [
+    "dir::../rtl/tlc_pkg.sv",
+    "dir::../rtl/sync_2ff.sv",
+    "dir::../rtl/pwm_gen.sv",
+    "dir::../rtl/tlc_core.sv"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20,
+  "FP_CORE_UTIL": 45,
+  "PL_TARGET_DENSITY_PCT": 55
+}

@@ -1,0 +1,13 @@
+# Quartus intermediate database cache
+fpga/de10lite/db/
+fpga/de10lite/incremental_db/
+
+# Temporary sim binaries created during verification
+sim/tb_check.vvp
+sim/tb_top_check.vvp
+golden_model/tb_tlc_core.vcd
+
+# Python & LibreLane virtualenv
+asic/.venv/
+__pycache__/
+*.pyc

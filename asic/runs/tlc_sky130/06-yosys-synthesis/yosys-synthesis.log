@@ -1,0 +1,1511 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+
+1. Executing Liberty frontend: /root/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+Imported 428 cell types from liberty file.
+[INFO] Using SDC file '/root/tlc-de10lite/asic/runs/tlc_sky130/06-yosys-synthesis/synthesis.abc.sdc' for ABC…
+
+2. Executing Verilog-2005 frontend: /root/tlc-de10lite/rtl/tlc_pkg.sv
+Parsing SystemVerilog input from `/root/tlc-de10lite/rtl/tlc_pkg.sv' to AST representation.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /root/tlc-de10lite/rtl/sync_2ff.sv
+Parsing SystemVerilog input from `/root/tlc-de10lite/rtl/sync_2ff.sv' to AST representation.
+Storing AST representation for module `$abstract\sync_2ff'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /root/tlc-de10lite/rtl/pwm_gen.sv
+Parsing SystemVerilog input from `/root/tlc-de10lite/rtl/pwm_gen.sv' to AST representation.
+Storing AST representation for module `$abstract\pwm_gen'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /root/tlc-de10lite/rtl/tlc_core.sv
+Parsing SystemVerilog input from `/root/tlc-de10lite/rtl/tlc_core.sv' to AST representation.
+Storing AST representation for module `$abstract\tlc_core'.
+Successfully finished Verilog frontend.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+7. Executing AST frontend in derive mode using pre-parsed AST for module `\tlc_core'.
+Generating RTLIL representation for module `\tlc_core'.
+
+7.1. Analyzing design hierarchy..
+Top module:  \tlc_core
+Parameter \W = 16
+
+7.2. Executing AST frontend in derive mode using pre-parsed AST for module `\pwm_gen'.
+Parameter \W = 16
+Generating RTLIL representation for module `$paramod\pwm_gen\W=s32'00000000000000000000000000010000'.
+Parameter \W = 16
+Found cached RTLIL representation for module `$paramod\pwm_gen\W=s32'00000000000000000000000000010000'.
+
+7.3. Executing AST frontend in derive mode using pre-parsed AST for module `\sync_2ff'.
+Generating RTLIL representation for module `\sync_2ff'.
+
+7.4. Analyzing design hierarchy..
+Top module:  \tlc_core
+Used module:     $paramod\pwm_gen\W=s32'00000000000000000000000000010000
+Used module:     \sync_2ff
+
+7.5. Analyzing design hierarchy..
+Top module:  \tlc_core
+Used module:     $paramod\pwm_gen\W=s32'00000000000000000000000000010000
+Used module:     \sync_2ff
+Removing unused module `$abstract\tlc_core'.
+Removing unused module `$abstract\pwm_gen'.
+Removing unused module `$abstract\sync_2ff'.
+Removed 3 unused modules.
+Renaming module tlc_core to tlc_core.
+
+8. Executing ATTRMAP pass (move or copy attributes).
+
+9. Executing TRIBUF pass.
+
+10. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1. Analyzing design hierarchy..
+Top module:  \tlc_core
+Used module:     $paramod\pwm_gen\W=s32'00000000000000000000000000010000
+Used module:     \sync_2ff
+
+10.2. Analyzing design hierarchy..
+Top module:  \tlc_core
+Used module:     $paramod\pwm_gen\W=s32'00000000000000000000000000010000
+Used module:     \sync_2ff
+Removed 0 unused modules.
+
+11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+12. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$/root/tlc-de10lite/rtl/tlc_core.sv:113$26 in module tlc_core.
+Marked 2 switch rules as full_case in process $proc$/root/tlc-de10lite/rtl/tlc_core.sv:81$16 in module tlc_core.
+Removed 1 dead cases from process $proc$/root/tlc-de10lite/rtl/tlc_core.sv:56$9 in module tlc_core.
+Marked 14 switch rules as full_case in process $proc$/root/tlc-de10lite/rtl/tlc_core.sv:56$9 in module tlc_core.
+Marked 2 switch rules as full_case in process $proc$/root/tlc-de10lite/rtl/tlc_core.sv:40$2 in module tlc_core.
+Marked 1 switch rules as full_case in process $proc$/root/tlc-de10lite/rtl/pwm_gen.sv:16$28 in module $paramod\pwm_gen\W=s32'00000000000000000000000000010000.
+Marked 1 switch rules as full_case in process $proc$/root/tlc-de10lite/rtl/sync_2ff.sv:9$35 in module sync_2ff.
+Removed a total of 2 dead cases.
+
+13. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 2 assignments to connections.
+
+14. Executing PROC_INIT pass (extract init attributes).
+
+15. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:81$16'.
+Found async reset \rst_n in `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:40$2'.
+Found async reset \rst_n in `$paramod\pwm_gen\W=s32'00000000000000000000000000010000.$proc$/root/tlc-de10lite/rtl/pwm_gen.sv:16$28'.
+Found async reset \rst_n in `\sync_2ff.$proc$/root/tlc-de10lite/rtl/sync_2ff.sv:9$35'.
+
+16. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~20 debug messages>
+
+17. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:113$26'.
+     1/1: $1\lamp_raw[5:0]
+Creating decoders for process `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:81$16'.
+     1/2: $0\state[2:0]
+     2/2: $0\timer[7:0]
+Creating decoders for process `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:56$9'.
+     1/15: $15\state_nxt[2:0]
+     2/15: $14\state_nxt[2:0]
+     3/15: $13\state_nxt[2:0]
+     4/15: $12\state_nxt[2:0]
+     5/15: $11\state_nxt[2:0]
+     6/15: $10\state_nxt[2:0]
+     7/15: $9\state_nxt[2:0]
+     8/15: $8\state_nxt[2:0]
+     9/15: $7\state_nxt[2:0]
+    10/15: $6\state_nxt[2:0]
+    11/15: $5\state_nxt[2:0]
+    12/15: $4\state_nxt[2:0]
+    13/15: $3\state_nxt[2:0]
+    14/15: $2\state_nxt[2:0]
+    15/15: $1\state_nxt[2:0]
+Creating decoders for process `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:40$2'.
+     1/1: $0\presc[22:0]
+Creating decoders for process `$paramod\pwm_gen\W=s32'00000000000000000000000000010000.$proc$/root/tlc-de10lite/rtl/pwm_gen.sv:16$28'.
+     1/1: $0\cnt[15:0]
+Creating decoders for process `\sync_2ff.$proc$/root/tlc-de10lite/rtl/sync_2ff.sv:9$35'.
+     1/2: $0\q[0:0]
+     2/2: $0\s1[0:0]
+
+18. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\tlc_core.\lamp_raw' from process `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:113$26'.
+No latch inferred for signal `\tlc_core.\state_nxt' from process `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:56$9'.
+
+19. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\tlc_core.\state' using process `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:81$16'.
+  created $adff cell `$procdff$216' with positive edge clock and positive level reset.
+Creating register for signal `\tlc_core.\timer' using process `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:81$16'.
+  created $adff cell `$procdff$221' with positive edge clock and positive level reset.
+Creating register for signal `\tlc_core.\presc' using process `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:40$2'.
+  created $adff cell `$procdff$226' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\pwm_gen\W=s32'00000000000000000000000000010000.\cnt' using process `$paramod\pwm_gen\W=s32'00000000000000000000000000010000.$proc$/root/tlc-de10lite/rtl/pwm_gen.sv:16$28'.
+  created $adff cell `$procdff$231' with positive edge clock and positive level reset.
+Creating register for signal `\sync_2ff.\q' using process `\sync_2ff.$proc$/root/tlc-de10lite/rtl/sync_2ff.sv:9$35'.
+  created $adff cell `$procdff$236' with positive edge clock and positive level reset.
+Creating register for signal `\sync_2ff.\s1' using process `\sync_2ff.$proc$/root/tlc-de10lite/rtl/sync_2ff.sv:9$35'.
+  created $adff cell `$procdff$241' with positive edge clock and positive level reset.
+
+20. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+21. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:113$26'.
+Removing empty process `tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:113$26'.
+Found and cleaned up 2 empty switches in `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:81$16'.
+Removing empty process `tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:81$16'.
+Found and cleaned up 15 empty switches in `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:56$9'.
+Removing empty process `tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:56$9'.
+Found and cleaned up 1 empty switch in `\tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:40$2'.
+Removing empty process `tlc_core.$proc$/root/tlc-de10lite/rtl/tlc_core.sv:40$2'.
+Found and cleaned up 1 empty switch in `$paramod\pwm_gen\W=s32'00000000000000000000000000010000.$proc$/root/tlc-de10lite/rtl/pwm_gen.sv:16$28'.
+Removing empty process `$paramod\pwm_gen\W=s32'00000000000000000000000000010000.$proc$/root/tlc-de10lite/rtl/pwm_gen.sv:16$28'.
+Removing empty process `sync_2ff.$proc$/root/tlc-de10lite/rtl/sync_2ff.sv:9$35'.
+Cleaned up 20 empty switches.
+
+22. Executing CHECK pass (checking for obvious problems).
+Checking module tlc_core...
+Checking module $paramod\pwm_gen\W=s32'00000000000000000000000000010000...
+Checking module sync_2ff...
+Found and reported 0 problems.
+
+23. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+<suppressed ~10 debug messages>
+Optimizing module $paramod\pwm_gen\W=s32'00000000000000000000000000010000.
+<suppressed ~2 debug messages>
+Optimizing module sync_2ff.
+<suppressed ~4 debug messages>
+
+24. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\pwm_gen\W=s32'00000000000000000000000000010000.
+Deleting now unused module sync_2ff.
+<suppressed ~5 debug messages>
+
+25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+<suppressed ~3 debug messages>
+
+26. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+Removed 18 unused cells and 102 unused wires.
+<suppressed ~19 debug messages>
+
+27. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+
+28. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 114 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Computing hashes of 92 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+<suppressed ~66 debug messages>
+Removed a total of 22 cells.
+
+29. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tlc_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$108.
+    dead port 2/2 on $mux $procmux$110.
+    dead port 2/2 on $mux $procmux$119.
+    dead port 1/2 on $mux $procmux$131.
+    dead port 2/2 on $mux $procmux$133.
+    dead port 2/2 on $mux $procmux$135.
+    dead port 2/2 on $mux $procmux$146.
+    dead port 2/2 on $mux $procmux$148.
+    dead port 2/2 on $mux $procmux$158.
+    dead port 2/2 on $mux $procmux$169.
+    dead port 1/2 on $mux $procmux$182.
+    dead port 2/2 on $mux $procmux$184.
+    dead port 2/2 on $mux $procmux$196.
+    dead port 2/2 on $mux $procmux$54.
+    dead port 2/2 on $mux $procmux$60.
+    dead port 1/2 on $mux $procmux$69.
+    dead port 2/2 on $mux $procmux$71.
+    dead port 2/2 on $mux $procmux$73.
+    dead port 2/2 on $mux $procmux$81.
+    dead port 2/2 on $mux $procmux$83.
+    dead port 2/2 on $mux $procmux$90.
+    dead port 2/2 on $mux $procmux$98.
+Removed 22 multiplexer ports.
+<suppressed ~52 debug messages>
+
+30. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tlc_core.
+    New ctrl vector for $pmux cell $procmux$37: { $procmux$185_CMP $procmux$170_CMP $procmux$111_CMP $procmux$202_CMP $auto$opt_reduce.cc:137:opt_pmux$248 $procmux$200_CMP $procmux$199_CMP }
+  Optimizing cells in module \tlc_core.
+Performed a total of 1 changes.
+
+31. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 71 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Removed a total of 0 cells.
+
+32. Executing OPT_DFF pass (perform DFF optimizations).
+
+33. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+Removed 0 unused cells and 44 unused wires.
+<suppressed ~1 debug messages>
+
+34. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+
+35. Rerunning OPT passes. (Maybe there is more to do…)
+
+36. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tlc_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+37. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tlc_core.
+Performed a total of 0 changes.
+
+38. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 71 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Removed a total of 0 cells.
+
+39. Executing OPT_DFF pass (perform DFF optimizations).
+
+40. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+
+41. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+
+42. Executing FSM pass (extract and optimize FSM).
+
+42.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking tlc_core.state as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+
+42.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+42.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+42.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+
+42.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+42.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+42.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+42.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+43. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+
+44. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 71 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Removed a total of 0 cells.
+
+45. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tlc_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+46. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tlc_core.
+Performed a total of 0 changes.
+
+47. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 71 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Removed a total of 0 cells.
+
+48. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$221 ($adff) from module tlc_core (D = $0\timer[7:0], Q = \timer).
+Adding EN signal on $flatten\u_blink.$procdff$231 ($adff) from module tlc_core (D = $flatten\u_blink.$ternary$/root/tlc-de10lite/rtl/pwm_gen.sv:20$33_Y, Q = \u_blink.cnt).
+
+49. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+50. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+<suppressed ~1 debug messages>
+
+51. Rerunning OPT passes. (Maybe there is more to do…)
+
+52. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tlc_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~29 debug messages>
+
+53. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tlc_core.
+Performed a total of 0 changes.
+
+54. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 71 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Removed a total of 0 cells.
+
+55. Executing OPT_DFF pass (perform DFF optimizations).
+
+56. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+
+57. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+
+58. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 8) from port B of cell tlc_core.$ge$/root/tlc-de10lite/rtl/tlc_core.sv:51$5 ($ge).
+Removed top 3 bits (of 8) from port B of cell tlc_core.$ge$/root/tlc-de10lite/rtl/tlc_core.sv:52$6 ($ge).
+Removed top 3 bits (of 8) from port B of cell tlc_core.$ge$/root/tlc-de10lite/rtl/tlc_core.sv:53$7 ($ge).
+Removed top 2 bits (of 8) from port B of cell tlc_core.$ge$/root/tlc-de10lite/rtl/tlc_core.sv:54$8 ($ge).
+Removed top 1 bits (of 3) from port B of cell tlc_core.$procmux$111_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell tlc_core.$procmux$136_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell tlc_core.$procmux$170_CMP0 ($eq).
+Removed top 13 bits (of 16) from port B of cell tlc_core.$flatten\u_blink.$lt$/root/tlc-de10lite/rtl/pwm_gen.sv:23$34 ($lt).
+Removed top 12 bits (of 16) from port B of cell tlc_core.$flatten\u_blink.$eq$/root/tlc-de10lite/rtl/pwm_gen.sv:20$31 ($eq).
+
+59. Executing PEEPOPT pass (run peephole optimizers).
+
+60. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+
+61. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module tlc_core:
+  creating $macc model for $add$/root/tlc-de10lite/rtl/tlc_core.sv:43$4 ($add).
+  creating $macc model for $add$/root/tlc-de10lite/rtl/tlc_core.sv:88$21 ($add).
+  creating $macc model for $flatten\u_blink.$add$/root/tlc-de10lite/rtl/pwm_gen.sv:20$32 ($add).
+  creating $macc model for $flatten\u_dim.$add$/root/tlc-de10lite/rtl/pwm_gen.sv:20$32 ($add).
+  creating $alu model for $macc $flatten\u_dim.$add$/root/tlc-de10lite/rtl/pwm_gen.sv:20$32.
+  creating $alu model for $macc $flatten\u_blink.$add$/root/tlc-de10lite/rtl/pwm_gen.sv:20$32.
+  creating $alu model for $macc $add$/root/tlc-de10lite/rtl/tlc_core.sv:88$21.
+  creating $alu model for $macc $add$/root/tlc-de10lite/rtl/tlc_core.sv:43$4.
+  creating $alu model for $flatten\u_blink.$lt$/root/tlc-de10lite/rtl/pwm_gen.sv:23$34 ($lt): new $alu
+  creating $alu model for $flatten\u_dim.$lt$/root/tlc-de10lite/rtl/pwm_gen.sv:23$34 ($lt): new $alu
+  creating $alu model for $ge$/root/tlc-de10lite/rtl/tlc_core.sv:51$5 ($ge): new $alu
+  creating $alu model for $ge$/root/tlc-de10lite/rtl/tlc_core.sv:52$6 ($ge): new $alu
+  creating $alu model for $ge$/root/tlc-de10lite/rtl/tlc_core.sv:53$7 ($ge): new $alu
+  creating $alu model for $ge$/root/tlc-de10lite/rtl/tlc_core.sv:54$8 ($ge): new $alu
+  creating $alu cell for $ge$/root/tlc-de10lite/rtl/tlc_core.sv:54$8: $auto$alumacc.cc:512:replace_alu$259
+  creating $alu cell for $ge$/root/tlc-de10lite/rtl/tlc_core.sv:53$7: $auto$alumacc.cc:512:replace_alu$272
+  creating $alu cell for $ge$/root/tlc-de10lite/rtl/tlc_core.sv:52$6: $auto$alumacc.cc:512:replace_alu$285
+  creating $alu cell for $ge$/root/tlc-de10lite/rtl/tlc_core.sv:51$5: $auto$alumacc.cc:512:replace_alu$298
+  creating $alu cell for $flatten\u_dim.$lt$/root/tlc-de10lite/rtl/pwm_gen.sv:23$34: $auto$alumacc.cc:512:replace_alu$311
+  creating $alu cell for $flatten\u_blink.$lt$/root/tlc-de10lite/rtl/pwm_gen.sv:23$34: $auto$alumacc.cc:512:replace_alu$316
+  creating $alu cell for $add$/root/tlc-de10lite/rtl/tlc_core.sv:43$4: $auto$alumacc.cc:512:replace_alu$321
+  creating $alu cell for $add$/root/tlc-de10lite/rtl/tlc_core.sv:88$21: $auto$alumacc.cc:512:replace_alu$324
+  creating $alu cell for $flatten\u_blink.$add$/root/tlc-de10lite/rtl/pwm_gen.sv:20$32: $auto$alumacc.cc:512:replace_alu$327
+  creating $alu cell for $flatten\u_dim.$add$/root/tlc-de10lite/rtl/pwm_gen.sv:20$32: $auto$alumacc.cc:512:replace_alu$330
+  created 10 $alu and 0 $macc cells.
+
+62. Executing SHARE pass (SAT-based resource sharing).
+
+63. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+
+64. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 93 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Removed a total of 0 cells.
+
+65. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tlc_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~29 debug messages>
+
+66. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tlc_core.
+Performed a total of 0 changes.
+
+67. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 93 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Removed a total of 0 cells.
+
+68. Executing OPT_DFF pass (perform DFF optimizations).
+
+69. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+70. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+
+71. Rerunning OPT passes. (Maybe there is more to do…)
+
+72. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tlc_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~29 debug messages>
+
+73. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tlc_core.
+Performed a total of 0 changes.
+
+74. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 93 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Removed a total of 0 cells.
+
+75. Executing OPT_DFF pass (perform DFF optimizations).
+
+76. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+
+77. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+
+78. Executing MEMORY pass.
+
+78.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+78.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+78.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+78.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+78.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+78.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+
+78.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+78.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+78.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+
+78.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+79. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+
+80. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+<suppressed ~7 debug messages>
+
+81. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 98 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Computing hashes of 94 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+82. Executing OPT_DFF pass (perform DFF optimizations).
+
+83. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+Removed 1 unused cells and 8 unused wires.
+<suppressed ~2 debug messages>
+
+84. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+85. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+
+86. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 93 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Removed a total of 0 cells.
+
+87. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tlc_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~28 debug messages>
+
+88. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tlc_core.
+    Consolidated identical input bits for $mux cell $procmux$128:
+      Old ports: A=3'011, B=3'111, Y=$7\state_nxt[2:0]
+      New ports: A=1'0, B=1'1, Y=$7\state_nxt[2:0] [2]
+      New connections: $7\state_nxt[2:0] [1:0] = 2'11
+    Consolidated identical input bits for $mux cell $procmux$66:
+      Old ports: A=3'000, B=3'111, Y=$13\state_nxt[2:0]
+      New ports: A=1'0, B=1'1, Y=$13\state_nxt[2:0] [0]
+      New connections: $13\state_nxt[2:0] [2:1] = { $13\state_nxt[2:0] [0] $13\state_nxt[2:0] [0] }
+    Consolidated identical input bits for $mux cell $ternary$/root/tlc-de10lite/rtl/tlc_core.sv:99$23:
+      Old ports: A=16'1100001101010000, B=16'0011101010011000, Y=\u_dim.duty
+      New ports: A=2'10, B=2'01, Y={ \u_dim.duty [6] \u_dim.duty [3] }
+      New connections: { \u_dim.duty [15:7] \u_dim.duty [5:4] \u_dim.duty [2:0] } = { \u_dim.duty [6] \u_dim.duty [6] \u_dim.duty [3] \u_dim.duty [3] \u_dim.duty [3] 2'01 \u_dim.duty [6] \u_dim.duty [3] 5'01000 }
+  Optimizing cells in module \tlc_core.
+    Consolidated identical input bits for $mux cell $procmux$144:
+      Old ports: A=$7\state_nxt[2:0], B=3'110, Y=$6\state_nxt[2:0]
+      New ports: A={ $7\state_nxt[2:0] [2] 1'1 }, B=2'10, Y={ $6\state_nxt[2:0] [2] $6\state_nxt[2:0] [0] }
+      New connections: $6\state_nxt[2:0] [1] = 1'1
+    Consolidated identical input bits for $mux cell $procmux$79:
+      Old ports: A=$13\state_nxt[2:0], B=3'110, Y=$12\state_nxt[2:0]
+      New ports: A={ $13\state_nxt[2:0] [0] $13\state_nxt[2:0] [0] }, B=2'10, Y=$12\state_nxt[2:0] [1:0]
+      New connections: $12\state_nxt[2:0] [2] = $12\state_nxt[2:0] [1]
+  Optimizing cells in module \tlc_core.
+Performed a total of 5 changes.
+
+89. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 93 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Computing hashes of 92 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+90. Executing OPT_SHARE pass.
+
+91. Executing OPT_DFF pass (perform DFF optimizations).
+
+92. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+93. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+<suppressed ~2 debug messages>
+
+94. Rerunning OPT passes. (Maybe there is more to do…)
+
+95. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tlc_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~26 debug messages>
+
+96. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tlc_core.
+Performed a total of 0 changes.
+
+97. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 94 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Removed a total of 0 cells.
+
+98. Executing OPT_SHARE pass.
+
+99. Executing OPT_DFF pass (perform DFF optimizations).
+
+100. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+Removed 3 unused cells and 4 unused wires.
+<suppressed ~4 debug messages>
+
+101. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+
+102. Rerunning OPT passes. (Maybe there is more to do…)
+
+103. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tlc_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~26 debug messages>
+
+104. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tlc_core.
+Performed a total of 0 changes.
+
+105. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 91 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Removed a total of 0 cells.
+
+106. Executing OPT_SHARE pass.
+
+107. Executing OPT_DFF pass (perform DFF optimizations).
+
+108. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+
+109. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+
+110. Executing TECHMAP pass (map to technology primitives).
+
+110.1. Executing Verilog-2005 frontend: /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+110.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using template $paramod$36fdbc18fab0758c8553dda57bd33e3f8f3e8765\_90_alu for cells of type $alu.
+Using template $paramod$9faa13c810e7541e7b5994ca60cee524b6f8f750\_90_alu for cells of type $alu.
+Using template $paramod$2780480d52179e2db572a6e5133edf36e733d32e\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$a40b3a69ab2154dca9743e30e1e84efb03b892b4\_90_alu for cells of type $alu.
+Using template $paramod$15a3b70ea5534c0cc298fa6d405a538b5f71cb9e\_90_alu for cells of type $alu.
+Using template $paramod$68eb2ee261b49d479fb9d9ec0659e1d20891082b\_90_alu for cells of type $alu.
+Using template $paramod$5042debdcb1fbd120a67f55dfe5b3afe2a9f08e5\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$d843018565ef722782d28339c99ecf00b278e074\_90_pmux for cells of type $pmux.
+Using template $paramod$a285b5a57fe61eabc57c91b8c412748ee1151a85\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1724 debug messages>
+
+111. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+<suppressed ~1155 debug messages>
+
+112. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 927 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Computing hashes of 827 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Computing hashes of 814 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Computing hashes of 812 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+<suppressed ~345 debug messages>
+Removed a total of 115 cells.
+
+113. Executing OPT_DFF pass (perform DFF optimizations).
+
+114. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+Removed 125 unused cells and 784 unused wires.
+<suppressed ~126 debug messages>
+
+115. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+
+116. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 687 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Removed a total of 0 cells.
+
+117. Executing OPT_DFF pass (perform DFF optimizations).
+
+118. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+
+119. Executing ABC pass (technology mapping using ABC).
+
+119.1. Extracting gate netlist of module `\tlc_core' to `<abc-temp-dir>/input.blif'..
+
+119.1.1. Executed ABC.
+Extracted 610 gates and 681 wires to a netlist network with 69 inputs and 74 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library /tmp/yosys-abc-3367k8/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+119.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:      204
+ABC RESULTS:               MUX cells:        7
+ABC RESULTS:              NAND cells:       62
+ABC RESULTS:               NOR cells:       34
+ABC RESULTS:               NOT cells:       14
+ABC RESULTS:                OR cells:       86
+ABC RESULTS:             ORNOT cells:       26
+ABC RESULTS:              XNOR cells:       29
+ABC RESULTS:               XOR cells:       41
+ABC RESULTS:        internal signals:      538
+ABC RESULTS:           input signals:       69
+ABC RESULTS:          output signals:       74
+Removing temp directory.
+Removing global temp directory.
+
+120. Executing OPT pass (performing simple optimizations).
+
+120.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+
+120.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 588 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Computing hashes of 582 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+120.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+120.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+Removed 0 unused cells and 367 unused wires.
+<suppressed ~12 debug messages>
+
+120.5. Finished fast OPT passes.
+
+121. Executing HIERARCHY pass (managing design hierarchy).
+
+121.1. Analyzing design hierarchy..
+Top module:  \tlc_core
+
+121.2. Analyzing design hierarchy..
+Top module:  \tlc_core
+Removed 0 unused modules.
+
+122. Executing CHECK pass (checking for obvious problems).
+Checking module tlc_core...
+Found and reported 0 problems.
+
+123. Printing statistics.
+
+=== tlc_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      512 wires
+      666 wire bits
+       45 public wires
+      170 public wire bits
+       12 ports
+       14 port bits
+      582 cells
+      202   $_ANDNOT_
+        8   $_AND_
+       16   $_DFFE_PN0N_
+        8   $_DFFE_PN0P_
+       46   $_DFF_PN0_
+        2   $_DFF_PN1_
+        7   $_MUX_
+       62   $_NAND_
+       31   $_NOR_
+       14   $_NOT_
+       26   $_ORNOT_
+       85   $_OR_
+       29   $_XNOR_
+       41   $_XOR_
+        5   $scopeinfo
+
+124. Executing OPT pass (performing simple optimizations).
+
+124.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+
+124.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 582 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Removed a total of 0 cells.
+
+124.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tlc_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+124.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tlc_core.
+Performed a total of 0 changes.
+
+124.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tlc_core'.
+Computing hashes of 582 cells of `\tlc_core'.
+Finding duplicate cells in `\tlc_core'.
+Removed a total of 0 cells.
+
+124.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+124.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+
+124.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tlc_core.
+
+124.9. Finished fast OPT passes. (There is nothing left to do.)
+
+125. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+Removed 5 unused cells and 22 unused wires.
+<suppressed ~27 debug messages>
+{
+   "creator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+   "invocation": "stat -json -liberty /root/tlc-de10lite/asic/runs/tlc_sky130/tmp/45d9c62531c6410180740cfa174388f4.lib ",
+   "modules": {
+      "\\tlc_core": {
+         "num_wires":         490,
+         "num_wire_bits":     582,
+         "num_pub_wires":     23,
+         "num_pub_wire_bits": 86,
+         "num_ports":         12,
+         "num_port_bits":     14,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         577,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 202,
+            "$_AND_": 8,
+            "$_DFFE_PN0N_": 16,
+            "$_DFFE_PN0P_": 8,
+            "$_DFF_PN0_": 46,
+            "$_DFF_PN1_": 2,
+            "$_MUX_": 7,
+            "$_NAND_": 62,
+            "$_NOR_": 31,
+            "$_NOT_": 14,
+            "$_ORNOT_": 26,
+            "$_OR_": 85,
+            "$_XNOR_": 29,
+            "$_XOR_": 41
+         }
+      }
+   },
+      "design": {
+         "num_wires":         490,
+         "num_wire_bits":     582,
+         "num_pub_wires":     23,
+         "num_pub_wire_bits": 86,
+         "num_ports":         12,
+         "num_port_bits":     14,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         577,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 202,
+            "$_AND_": 8,
+            "$_DFFE_PN0N_": 16,
+            "$_DFFE_PN0P_": 8,
+            "$_DFF_PN0_": 46,
+            "$_DFF_PN1_": 2,
+            "$_MUX_": 7,
+            "$_NAND_": 62,
+            "$_NOR_": 31,
+            "$_NOT_": 14,
+            "$_ORNOT_": 26,
+            "$_OR_": 85,
+            "$_XNOR_": 29,
+            "$_XOR_": 41
+         }
+      }
+}
+
+126. Printing statistics.
+
+=== tlc_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      490 wires
+      582 wire bits
+       23 public wires
+       86 public wire bits
+       12 ports
+       14 port bits
+      577 cells
+      202   $_ANDNOT_
+        8   $_AND_
+       16   $_DFFE_PN0N_
+        8   $_DFFE_PN0P_
+       46   $_DFF_PN0_
+        2   $_DFF_PN1_
+        7   $_MUX_
+       62   $_NAND_
+       31   $_NOR_
+       14   $_NOT_
+       26   $_ORNOT_
+       85   $_OR_
+       29   $_XNOR_
+       41   $_XOR_
+
+   Area for cell type $_ANDNOT_ is unknown!
+   Area for cell type $_AND_ is unknown!
+   Area for cell type $_DFFE_PN0N_ is unknown!
+   Area for cell type $_DFFE_PN0P_ is unknown!
+   Area for cell type $_DFF_PN0_ is unknown!
+   Area for cell type $_DFF_PN1_ is unknown!
+   Area for cell type $_MUX_ is unknown!
+   Area for cell type $_NAND_ is unknown!
+   Area for cell type $_NOR_ is unknown!
+   Area for cell type $_NOT_ is unknown!
+   Area for cell type $_ORNOT_ is unknown!
+   Area for cell type $_OR_ is unknown!
+   Area for cell type $_XNOR_ is unknown!
+   Area for cell type $_XOR_ is unknown!
+
+[INFO] Applying tri-state buffer mapping from '/root/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v'…
+
+127. Executing TECHMAP pass (map to technology primitives).
+
+127.1. Executing Verilog-2005 frontend: /root/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v
+Parsing Verilog input from `/root/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v' to AST representation.
+Generating RTLIL representation for module `$_TBUF_'.
+Successfully finished Verilog frontend.
+
+127.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+128. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+[INFO] Applying latch mapping from '/root/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v'…
+
+129. Executing TECHMAP pass (map to technology primitives).
+
+129.1. Executing Verilog-2005 frontend: /root/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v
+Parsing Verilog input from `/root/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Successfully finished Verilog frontend.
+
+129.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+130. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+131. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_2 (noninv, pins=3, area=21.27) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__dfbbn_2 (noninv, pins=6, area=35.03) is a direct match for cell type $_DFFSR_NNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_2 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_2 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    \sky130_fd_sc_hd__dfbbn_2 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    unmapped dff cell: $_DFFSR_PNN_
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+131.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\tlc_core':
+  mapped 70 $_DFF_PN0_ cells to \sky130_fd_sc_hd__dfrtp_2 cells.
+  mapped 2 $_DFF_PN1_ cells to \sky130_fd_sc_hd__dfstp_2 cells.
+{
+   "creator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+   "invocation": "stat -json -liberty /root/tlc-de10lite/asic/runs/tlc_sky130/tmp/45d9c62531c6410180740cfa174388f4.lib ",
+   "modules": {
+      "\\tlc_core": {
+         "num_wires":         514,
+         "num_wire_bits":     606,
+         "num_pub_wires":     23,
+         "num_pub_wire_bits": 86,
+         "num_ports":         12,
+         "num_port_bits":     14,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         601,
+         "num_submodules":       0,
+         "area":              1891.814400,
+         "sequential_area":    1891.814400,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 202,
+            "$_AND_": 8,
+            "$_MUX_": 31,
+            "$_NAND_": 62,
+            "$_NOR_": 31,
+            "$_NOT_": 14,
+            "$_ORNOT_": 26,
+            "$_OR_": 85,
+            "$_XNOR_": 29,
+            "$_XOR_": 41,
+            "sky130_fd_sc_hd__dfrtp_2": 70,
+            "sky130_fd_sc_hd__dfstp_2": 2
+         }
+      }
+   },
+      "design": {
+         "num_wires":         514,
+         "num_wire_bits":     606,
+         "num_pub_wires":     23,
+         "num_pub_wire_bits": 86,
+         "num_ports":         12,
+         "num_port_bits":     14,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         601,
+         "num_submodules":       0,
+         "area":              1891.814400,
+         "sequential_area":    1891.814400,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 202,
+            "$_AND_": 8,
+            "$_MUX_": 31,
+            "$_NAND_": 62,
+            "$_NOR_": 31,
+            "$_NOT_": 14,
+            "$_ORNOT_": 26,
+            "$_OR_": 85,
+            "$_XNOR_": 29,
+            "$_XOR_": 41,
+            "sky130_fd_sc_hd__dfrtp_2": 70,
+            "sky130_fd_sc_hd__dfstp_2": 2
+         }
+      }
+}
+
+132. Printing statistics.
+
+=== tlc_core ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      514        - wires
+      606        - wire bits
+       23        - public wires
+       86        - public wire bits
+       12        - ports
+       14        - port bits
+      601 1.89E+03 cells
+      202        -   $_ANDNOT_
+        8        -   $_AND_
+       31        -   $_MUX_
+       62        -   $_NAND_
+       31        -   $_NOR_
+       14        -   $_NOT_
+       26        -   $_ORNOT_
+       85        -   $_OR_
+       29        -   $_XNOR_
+       41        -   $_XOR_
+       70 1.84E+03   sky130_fd_sc_hd__dfrtp_2
+        2    52.55   sky130_fd_sc_hd__dfstp_2
+
+   Area for cell type $_ANDNOT_ is unknown!
+   Area for cell type $_AND_ is unknown!
+   Area for cell type $_MUX_ is unknown!
+   Area for cell type $_NAND_ is unknown!
+   Area for cell type $_NOR_ is unknown!
+   Area for cell type $_NOT_ is unknown!
+   Area for cell type $_ORNOT_ is unknown!
+   Area for cell type $_OR_ is unknown!
+   Area for cell type $_XNOR_ is unknown!
+   Area for cell type $_XOR_ is unknown!
+
+   Chip area for module '\tlc_core': 1891.814400
+     of which used for sequential elements: 1891.814400 (100.00%)
+
+[INFO] Using generated ABC script '/root/tlc-de10lite/asic/runs/tlc_sky130/06-yosys-synthesis/AREA_0.abc'…
+
+133. Executing ABC pass (technology mapping using ABC).
+
+133.1. Extracting gate netlist of module `\tlc_core' to `/tmp/yosys-abc-cjManl/input.blif'..
+
+133.1.1. Executed ABC.
+Extracted 529 gates and 598 wires to a netlist network with 69 inputs and 72 outputs.
+Running ABC script: /tmp/yosys-abc-cjManl/abc.script
+ABC: ======== ABC command line "source /tmp/yosys-abc-cjManl/abc.script"
+ABC: + read_blif /tmp/yosys-abc-cjManl/input.blif 
+ABC: + read_lib -w /root/tlc-de10lite/asic/runs/tlc_sky130/tmp/45d9c62531c6410180740cfa174388f4.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.10 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/root/tlc-de10lite/asic/runs/tlc_sky130/tmp/45d9c62531c6410180740cfa174388f4.lib" has 175 cells (17 skipped: 14 seq; 3 tri-state; 0 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.14 sec
+ABC: Memory =    9.54 MB. Time =     0.14 sec
+ABC: Warning: Detected 2 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + read_constr -v /root/tlc-de10lite/asic/runs/tlc_sky130/06-yosys-synthesis/synthesis.abc.sdc 
+ABC: Setting driving cell to be "sky130_fd_sc_hd__inv_2".
+ABC: Setting output load to be 33.442001.
+ABC: + source /root/tlc-de10lite/asic/runs/tlc_sky130/06-yosys-synthesis/AREA_0.abc 
+ABC: Error: The network is combinational.
+ABC: WireLoad = "none"  Gates =    253 (  7.9 %)   Cap = 14.0 ff (  1.3 %)   Area =     2152.06 ( 91.3 %)   Delay =  3141.80 ps  (  5.9 %)               
+ABC: Path  0 --      58 : 0    4 pi                       A =   0.00  Df =  31.5  -18.0 ps  S =  49.3 ps  Cin =  0.0 ff  Cout =   9.2 ff  Cmax =   0.0 ff  G =    0  
+ABC: Path  1 --     234 : 4    2 sky130_fd_sc_hd__or4b_2  A =  10.01  Df = 667.3 -452.8 ps  S = 101.5 ps  Cin =  1.5 ff  Cout =   3.5 ff  Cmax = 265.5 ff  G =  227  
+ABC: Path  2 --     240 : 3    2 sky130_fd_sc_hd__or3_2   A =   7.51  Df =1157.3 -821.9 ps  S =  96.4 ps  Cin =  1.5 ff  Cout =   9.4 ff  Cmax = 310.4 ff  G =  569  
+ABC: Path  3 --     326 : 4    5 sky130_fd_sc_hd__nor4_2  A =  12.51  Df =1458.1 -974.8 ps  S = 398.9 ps  Cin =  4.3 ff  Cout =  13.0 ff  Cmax =  64.1 ff  G =  286  
+ABC: Path  4 --     338 : 4    3 sky130_fd_sc_hd__and4_2  A =  10.01  Df =1759.3-1030.7 ps  S =  78.8 ps  Cin =  1.5 ff  Cout =   7.9 ff  Cmax = 300.3 ff  G =  490  
+ABC: Path  5 --     346 : 4    5 sky130_fd_sc_hd__and4_2  A =  10.01  Df =2065.2-1058.1 ps  S = 139.7 ps  Cin =  1.5 ff  Cout =  21.5 ff  Cmax = 300.3 ff  G = 1349  
+ABC: Path  6 --     353 : 4    5 sky130_fd_sc_hd__and4_2  A =  10.01  Df =2383.9-1085.8 ps  S = 139.7 ps  Cin =  1.5 ff  Cout =  21.5 ff  Cmax = 300.3 ff  G = 1349  
+ABC: Path  7 --     360 : 4    5 sky130_fd_sc_hd__and4_2  A =  10.01  Df =2689.5-1108.1 ps  S = 124.8 ps  Cin =  1.5 ff  Cout =  18.2 ff  Cmax = 300.3 ff  G = 1131  
+ABC: Path  8 --     363 : 2    2 sky130_fd_sc_hd__nand2_2 A =   6.26  Df =2773.7-1097.8 ps  S =  73.1 ps  Cin =  4.4 ff  Cout =  10.1 ff  Cmax = 295.7 ff  G =  223  
+ABC: Path  9 --     365 : 2    1 sky130_fd_sc_hd__xnor2_2 A =  16.27  Df =3141.8-1237.1 ps  S = 453.3 ps  Cin =  8.5 ff  Cout =  33.4 ff  Cmax = 121.8 ff  G =  394  
+ABC: Start-point = pi57 (\presc [15]).  End-point = po62 ($auto$rtlil.cc:3583:MuxGate$3622).
+ABC: netlist                       : i/o =   69/   72  lat =    0  nd =   253  edge =    709  area =2152.49  delay = 9.00  lev = 9
+ABC: + write_blif /tmp/yosys-abc-cjManl/output.blif 
+
+133.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a2111oi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a211o_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a21bo_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a21o_2 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_2 cells:       17
+ABC RESULTS:   sky130_fd_sc_hd__a31o_2 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a32o_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a41o_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__and2_2 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__and2b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and3_2 cells:       19
+ABC RESULTS:   sky130_fd_sc_hd__and3b_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__and4_2 cells:       20
+ABC RESULTS:   sky130_fd_sc_hd__inv_2 cells:       20
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand2_2 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand3_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2_2 cells:       39
+ABC RESULTS:   sky130_fd_sc_hd__nor3_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nor4_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o211a_2 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__o21a_2 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o221a_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o22a_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o311a_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o311ai_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or2_2 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__or3_2 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__or3b_2 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__or4_2 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__or4b_2 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__or4bb_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_2 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__xor2_2 cells:       10
+ABC RESULTS:        internal signals:      457
+ABC RESULTS:           input signals:       69
+ABC RESULTS:          output signals:       72
+Removing temp directory.
+Removing global temp directory.
+
+134. Executing SETUNDEF pass (replace undef values with defined constants).
+
+135. Executing HILOMAP pass (mapping to constant drivers).
+
+136. Executing SPLITNETS pass (splitting up multi-bit signals).
+
+137. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tlc_core..
+Removed 0 unused cells and 598 unused wires.
+<suppressed ~1 debug messages>
+
+138. Executing INSBUF pass (insert buffer cells for connected wires).
+
+139. Executing CHECK pass (checking for obvious problems).
+Checking module tlc_core...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+   "invocation": "stat -json -liberty /root/tlc-de10lite/asic/runs/tlc_sky130/tmp/45d9c62531c6410180740cfa174388f4.lib ",
+   "modules": {
+      "\\tlc_core": {
+         "num_wires":         328,
+         "num_wire_bits":     330,
+         "num_pub_wires":     84,
+         "num_pub_wire_bits": 86,
+         "num_ports":         12,
+         "num_port_bits":     14,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         325,
+         "num_submodules":       0,
+         "area":              4043.878400,
+         "sequential_area":    1891.814400,
+         "num_cells_by_type": {
+            "sky130_fd_sc_hd__a2111oi_2": 1,
+            "sky130_fd_sc_hd__a211o_2": 2,
+            "sky130_fd_sc_hd__a211oi_2": 1,
+            "sky130_fd_sc_hd__a21bo_2": 2,
+            "sky130_fd_sc_hd__a21boi_2": 1,
+            "sky130_fd_sc_hd__a21o_2": 5,
+            "sky130_fd_sc_hd__a21oi_2": 17,
+            "sky130_fd_sc_hd__a31o_2": 8,
+            "sky130_fd_sc_hd__a31oi_2": 1,
+            "sky130_fd_sc_hd__a32o_2": 1,
+            "sky130_fd_sc_hd__a41o_2": 2,
+            "sky130_fd_sc_hd__and2_2": 8,
+            "sky130_fd_sc_hd__and2b_2": 1,
+            "sky130_fd_sc_hd__and3_2": 19,
+            "sky130_fd_sc_hd__and3b_2": 2,
+            "sky130_fd_sc_hd__and4_2": 20,
+            "sky130_fd_sc_hd__dfrtp_2": 70,
+            "sky130_fd_sc_hd__dfstp_2": 2,
+            "sky130_fd_sc_hd__inv_2": 20,
+            "sky130_fd_sc_hd__mux2_1": 1,
+            "sky130_fd_sc_hd__nand2_2": 11,
+            "sky130_fd_sc_hd__nand2b_2": 1,
+            "sky130_fd_sc_hd__nand3_2": 3,
+            "sky130_fd_sc_hd__nand3b_2": 1,
+            "sky130_fd_sc_hd__nor2_2": 39,
+            "sky130_fd_sc_hd__nor3_2": 2,
+            "sky130_fd_sc_hd__nor4_2": 1,
+            "sky130_fd_sc_hd__o211a_2": 11,
+            "sky130_fd_sc_hd__o21a_2": 11,
+            "sky130_fd_sc_hd__o21ai_2": 3,
+            "sky130_fd_sc_hd__o221a_2": 1,
+            "sky130_fd_sc_hd__o22a_2": 3,
+            "sky130_fd_sc_hd__o22ai_2": 1,
+            "sky130_fd_sc_hd__o311a_2": 1,
+            "sky130_fd_sc_hd__o311ai_2": 1,
+            "sky130_fd_sc_hd__or2_2": 10,
+            "sky130_fd_sc_hd__or3_2": 7,
+            "sky130_fd_sc_hd__or3b_2": 6,
+            "sky130_fd_sc_hd__or4_2": 6,
+            "sky130_fd_sc_hd__or4b_2": 6,
+            "sky130_fd_sc_hd__or4bb_2": 1,
+            "sky130_fd_sc_hd__xnor2_2": 5,
+            "sky130_fd_sc_hd__xor2_2": 10
+         }
+      }
+   },
+      "design": {
+         "num_wires":         328,
+         "num_wire_bits":     330,
+         "num_pub_wires":     84,
+         "num_pub_wire_bits": 86,
+         "num_ports":         12,
+         "num_port_bits":     14,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         325,
+         "num_submodules":       0,
+         "area":              4043.878400,
+         "sequential_area":    1891.814400,
+         "num_cells_by_type": {
+            "sky130_fd_sc_hd__a2111oi_2": 1,
+            "sky130_fd_sc_hd__a211o_2": 2,
+            "sky130_fd_sc_hd__a211oi_2": 1,
+            "sky130_fd_sc_hd__a21bo_2": 2,
+            "sky130_fd_sc_hd__a21boi_2": 1,
+            "sky130_fd_sc_hd__a21o_2": 5,
+            "sky130_fd_sc_hd__a21oi_2": 17,
+            "sky130_fd_sc_hd__a31o_2": 8,
+            "sky130_fd_sc_hd__a31oi_2": 1,
+            "sky130_fd_sc_hd__a32o_2": 1,
+            "sky130_fd_sc_hd__a41o_2": 2,
+            "sky130_fd_sc_hd__and2_2": 8,
+            "sky130_fd_sc_hd__and2b_2": 1,
+            "sky130_fd_sc_hd__and3_2": 19,
+            "sky130_fd_sc_hd__and3b_2": 2,
+            "sky130_fd_sc_hd__and4_2": 20,
+            "sky130_fd_sc_hd__dfrtp_2": 70,
+            "sky130_fd_sc_hd__dfstp_2": 2,
+            "sky130_fd_sc_hd__inv_2": 20,
+            "sky130_fd_sc_hd__mux2_1": 1,
+            "sky130_fd_sc_hd__nand2_2": 11,
+            "sky130_fd_sc_hd__nand2b_2": 1,
+            "sky130_fd_sc_hd__nand3_2": 3,
+            "sky130_fd_sc_hd__nand3b_2": 1,
+            "sky130_fd_sc_hd__nor2_2": 39,
+            "sky130_fd_sc_hd__nor3_2": 2,
+            "sky130_fd_sc_hd__nor4_2": 1,
+            "sky130_fd_sc_hd__o211a_2": 11,
+            "sky130_fd_sc_hd__o21a_2": 11,
+            "sky130_fd_sc_hd__o21ai_2": 3,
+            "sky130_fd_sc_hd__o221a_2": 1,
+            "sky130_fd_sc_hd__o22a_2": 3,
+            "sky130_fd_sc_hd__o22ai_2": 1,
+            "sky130_fd_sc_hd__o311a_2": 1,
+            "sky130_fd_sc_hd__o311ai_2": 1,
+            "sky130_fd_sc_hd__or2_2": 10,
+            "sky130_fd_sc_hd__or3_2": 7,
+            "sky130_fd_sc_hd__or3b_2": 6,
+            "sky130_fd_sc_hd__or4_2": 6,
+            "sky130_fd_sc_hd__or4b_2": 6,
+            "sky130_fd_sc_hd__or4bb_2": 1,
+            "sky130_fd_sc_hd__xnor2_2": 5,
+            "sky130_fd_sc_hd__xor2_2": 10
+         }
+      }
+}
+
+140. Printing statistics.
+
+=== tlc_core ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      328        - wires
+      330        - wire bits
+       84        - public wires
+       86        - public wire bits
+       12        - ports
+       14        - port bits
+      325 4.04E+03 cells
+        1   15.014   sky130_fd_sc_hd__a2111oi_2
+        2   20.019   sky130_fd_sc_hd__a211o_2
+        1   12.512   sky130_fd_sc_hd__a211oi_2
+        2   20.019   sky130_fd_sc_hd__a21bo_2
+        1   11.261   sky130_fd_sc_hd__a21boi_2
+        5   43.792   sky130_fd_sc_hd__a21o_2
+       17  148.893   sky130_fd_sc_hd__a21oi_2
+        8   70.067   sky130_fd_sc_hd__a31o_2
+        1   12.512   sky130_fd_sc_hd__a31oi_2
+        1   11.261   sky130_fd_sc_hd__a32o_2
+        2   22.522   sky130_fd_sc_hd__a41o_2
+        8   60.058   sky130_fd_sc_hd__and2_2
+        1    8.758   sky130_fd_sc_hd__and2b_2
+       19  142.637   sky130_fd_sc_hd__and3_2
+        2   20.019   sky130_fd_sc_hd__and3b_2
+       20  200.192   sky130_fd_sc_hd__and4_2
+       70 1.84E+03   sky130_fd_sc_hd__dfrtp_2
+        2    52.55   sky130_fd_sc_hd__dfstp_2
+       20   75.072   sky130_fd_sc_hd__inv_2
+        1   11.261   sky130_fd_sc_hd__mux2_1
+       11   68.816   sky130_fd_sc_hd__nand2_2
+        1    8.758   sky130_fd_sc_hd__nand2b_2
+        3   30.029   sky130_fd_sc_hd__nand3_2
+        1   11.261   sky130_fd_sc_hd__nand3b_2
+       39  243.984   sky130_fd_sc_hd__nor2_2
+        2   20.019   sky130_fd_sc_hd__nor3_2
+        1   12.512   sky130_fd_sc_hd__nor4_2
+       11  110.106   sky130_fd_sc_hd__o211a_2
+       11   96.342   sky130_fd_sc_hd__o21a_2
+        3   26.275   sky130_fd_sc_hd__o21ai_2
+        1   11.261   sky130_fd_sc_hd__o221a_2
+        3   30.029   sky130_fd_sc_hd__o22a_2
+        1   12.512   sky130_fd_sc_hd__o22ai_2
+        1   11.261   sky130_fd_sc_hd__o311a_2
+        1   16.266   sky130_fd_sc_hd__o311ai_2
+       10    62.56   sky130_fd_sc_hd__or2_2
+        7    52.55   sky130_fd_sc_hd__or3_2
+        6    52.55   sky130_fd_sc_hd__or3b_2
+        6    52.55   sky130_fd_sc_hd__or4_2
+        6   60.058   sky130_fd_sc_hd__or4b_2
+        1   12.512   sky130_fd_sc_hd__or4bb_2
+        5   81.328   sky130_fd_sc_hd__xnor2_2
+       10  162.656   sky130_fd_sc_hd__xor2_2
+
+   Chip area for module '\tlc_core': 4043.878400
+     of which used for sequential elements: 1891.814400 (46.78%)
+
+141. Executing Verilog backend.
+Dumping module `\tlc_core'.
+
+142. Executing JSON backend.

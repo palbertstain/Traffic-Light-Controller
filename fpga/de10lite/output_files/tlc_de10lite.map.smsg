@@ -1,0 +1,3 @@
+Info (10281): Verilog HDL Declaration information at tlc_core.sv(6): object "T_GREEN" differs only in case from object "t_green" in the same scope File: C:/Users/AXIOO/Downloads/tugas-besar/tugas-besar/rtl/tlc_core.sv Line: 6
+Info (10281): Verilog HDL Declaration information at tlc_core.sv(7): object "T_YELLOW" differs only in case from object "t_yellow" in the same scope File: C:/Users/AXIOO/Downloads/tugas-besar/tugas-besar/rtl/tlc_core.sv Line: 7
+Info (10281): Verilog HDL Declaration information at tlc_core.sv(8): object "T_ALLRED" differs only in case from object "t_allred" in the same scope File: C:/Users/AXIOO/Downloads/tugas-besar/tugas-besar/rtl/tlc_core.sv Line: 8
